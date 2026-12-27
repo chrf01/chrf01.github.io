@@ -1,0 +1,22 @@
+/* Your theme tweaks.
+   The `html` prefix matters: the theme loads this file before its own CSS,
+   so overrides need slightly higher specificity to win. */
+
+html:root {
+  /* --font-family-main: "Bricolage Grotesque", sans-serif; */
+  /* --font-family-content: "Bricolage Grotesque", serif; */
+}
+
+html:root[color-scheme^='light'] {
+  --body-text-color: #222;
+  --body-background-color: #f0efea;
+  --primary-color: #cd5c5c;     /* accent: links, tags */
+  --selection-color: #dda19b;
+}
+
+html:root[color-scheme^='dark'] {
+  --body-text-color: #f0efea;
+  --body-background-color: #222;
+  --primary-color: #cd5c5c;
+  --selection-color: #7d4141;
+}

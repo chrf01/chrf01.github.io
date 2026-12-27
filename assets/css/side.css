@@ -1,0 +1,72 @@
+/* Right side panel. Everything here is scoped to #side-pane.
+   The theme's bundle loads after this file, hence the `html` prefixes. */
+
+html aside#side-pane {
+  --side-muted: color-mix(in srgb, var(--body-text-color) 60%, var(--body-background-color));
+  --side-tint: color-mix(in srgb, var(--body-text-color) 5%, var(--body-background-color));
+  border: 0;
+  border-radius: 0;
+  padding: .3rem .5rem 1rem 1rem;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+/* Section labels */
+html aside#side-pane h3 {
+  margin: 1.75rem 0 .75rem;
+  font-size: .7rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--side-muted);
+}
+
+/* Word count and reading time */
+html aside#side-pane .side-details {
+  display: block;
+  padding: 0 0 1rem;
+  color: var(--side-muted);
+}
+
+/* Lists and links */
+html aside#side-pane ul:not(.taxonomy-list) { list-style: none; margin: 0; padding: 0; }
+html aside#side-pane ul:not(.taxonomy-list) a {
+  display: block;
+  padding: .3rem 0;
+  color: var(--side-muted);
+  text-decoration: none;
+}
+html aside#side-pane ul:not(.taxonomy-list) a:hover { color: var(--body-text-color); }
+
+/* Table of contents: thin guide line, current section in the accent color */
+html aside#side-pane #TableOfContents > ul { border-left: 1px solid var(--dim-color); }
+html aside#side-pane #TableOfContents a {
+  margin-left: -1px;
+  padding-left: .85rem;
+  border-left: 1px solid transparent;
+}
+html aside#side-pane #TableOfContents li li a { padding-left: 1.7rem; }
+html aside#side-pane #TableOfContents a.active {
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+}
+html:root aside#side-pane #TableOfContents code {
+  --code-background-color: transparent;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+/* Tags and search */
+html aside#side-pane .taxonomy-list { gap: .4rem; margin: 0; }
+html aside#side-pane .tag { margin: 0; padding: .15rem .6rem; border: 0; background: var(--side-tint); }
+html aside#side-pane .search-bar {
+  margin: 0;
+  padding: .45rem .6rem;
+  border-radius: .3rem;
+  background: var(--side-tint);
+}
+
+/* Mobile drawer: a little more room at the top */
+@media (max-width: 1128px) {
+  html aside#side-pane { padding-top: 1.25rem; }
+}

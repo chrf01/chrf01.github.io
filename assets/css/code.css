@@ -1,0 +1,92 @@
+/* Code blocks: flat tinted box, muted syntax colors, copy button on hover.
+   The theme loads this before its own CSS, hence the `html` prefixes. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* Colors (screen only, so the theme's print styles still apply) */
+@media screen {
+  html:root[color-scheme] :is(pre, :not(pre) > code) {
+    /* tints of your own background, so blocks follow any palette change */
+    --code-background-color: color-mix(in srgb, var(--body-text-color) 5%, var(--body-background-color));
+    --code-text-color: var(--body-text-color);
+  }
+  html:root[color-scheme^='light'] pre {
+    --syn-comment: #6f6e68;
+    --syn-keyword: #87337f;
+    --syn-string: #356b35;
+    --syn-number: #a83232;
+    --syn-function: #256290;
+    --syn-operator: #6b6408;
+  }
+  html:root[color-scheme^='dark'] pre {
+    --syn-comment: #94938c;
+    --syn-keyword: #cf9bd0;
+    --syn-string: #9cc48f;
+    --syn-number: #e58a8a;
+    --syn-function: #8ebbe0;
+    --syn-operator: #c9bd72;
+  }
+}
+
+/* Box */
+html .code-block { position: relative; margin: 1.25rem 0; }
+html .code-block .highlight { margin: 0; }
+html .code-block pre {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--dim-color);
+  border-radius: .3rem;
+  font-size: .85rem;
+  line-height: 1.55;
+  tab-size: 4;
+}
+html pre code, html :not(pre) > code {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-weight: 400;
+  font-variant-ligatures: none;
+}
+
+/* Inline code: same tint, border and font as the blocks */
+html :not(pre) > code {
+  padding: .1rem .3rem;
+  border: 1px solid var(--dim-color);
+  font-size: .85em;
+}
+
+/* Lines, highlighted lines, line numbers */
+.chroma .line { display: flex; }
+.chroma .hl { background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
+.chroma .ln, .chroma .lnt { margin-right: 1rem; color: var(--syn-comment); user-select: none; }
+.chroma .lntable { border: 0; border-spacing: 0; }
+.chroma .lntd { border: 0; padding: 0; vertical-align: top; }
+.chroma .lntd:last-child { width: 100%; }
+
+/* Syntax */
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--syn-comment); font-style: italic; }
+.chroma :is(.k, .kd, .kn, .kp, .kr, .kt, .ow, .nt) { color: var(--syn-keyword); }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s1, .s2, .se, .sh, .si, .sx, .sr, .ss, .gi) { color: var(--syn-string); }
+.chroma :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .kc, .no, .gd) { color: var(--syn-number); }
+.chroma :is(.nf, .fm, .nb, .na) { color: var(--syn-function); }
+.chroma :is(.o, .p) { color: var(--syn-operator); }
+.chroma .gs { font-weight: 600; }
+.chroma .ge { font-style: italic; }
+
+/* Copy button */
+.copy-code {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  padding: .2rem .5rem;
+  font: inherit;
+  font-size: .75rem;
+  color: var(--body-text-color);
+  background: var(--body-background-color);
+  border: 1px solid var(--dim-color);
+  border-radius: .3rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.code-block:hover .copy-code, .copy-code:focus-visible { opacity: 1; }
+.copy-code:hover { color: var(--primary-color); }
+@media (hover: none) { .copy-code { opacity: .8; } }
+@media print { .copy-code { display: none; } }

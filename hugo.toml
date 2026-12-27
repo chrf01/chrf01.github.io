@@ -1,0 +1,78 @@
+baseURL = 'https://chrf01.github.io/'
+locale = 'en-US'
+title = 'My Blog'
+theme = 'rusty-typewriter'
+enableRobotsTXT = true
+
+[taxonomies]
+tag = 'tags'
+
+[params]
+summaryLength = 1
+
+[params.author]
+name = 'Your Name'
+
+[params.links]
+hugo = 'https://gohugo.io/'
+theme = 'https://github.com/math-queiroz/rusty-typewriter'
+
+[params.rtwt]
+sidePane = true
+countPageItems = 7
+searchPath = 'search'
+
+[params.rtwt.home]
+showBio = true
+showAuthorImg = true
+sidePaneTags = true
+showFeatured = true
+showRecent = true
+hideRecentWhenFeatured = true
+countRecent = 5
+
+[params.rtwt.side.home]
+sidePaneSticky = false
+taxonomies = ['tags']
+countTaxonomy = 6
+
+[params.rtwt.side.list]
+sidePaneSticky = false
+
+[params.rtwt.side.single]
+sidePaneSticky = true
+showDetails = true
+showTableOfContents = true
+showAttachments = true
+showRelated = true
+countRelated = 5
+
+[related]
+includeNewer = true
+[[related.indices]]
+name = 'tags'
+weight = 100
+
+[[menus.main]]
+name = 'Posts'
+pageRef = '/posts'
+weight = 1
+
+[[menus.main]]
+name = 'About'
+pageRef = '/about'
+weight = 2
+
+# Search index used by the search box
+[outputFormats.SearchIndex]
+mediaType = 'application/json'
+baseName = 'searchindex'
+isPlainText = true
+notAlternative = true
+
+[outputs]
+home = ['HTML', 'RSS', 'SearchIndex']
+
+# Emit CSS classes so syntax colors come from assets/css/code.css
+[markup.highlight]
+noClasses = false

@@ -11,7 +11,7 @@ tag = 'tags'
 summaryLength = 1
 
 [params.author]
-name = 'Your Name'
+name = 'Charif Mostafa'
 
 [params.links]
 hugo = 'https://gohugo.io/'

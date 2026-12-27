@@ -1,6 +1,6 @@
 baseURL = 'https://chrf01.github.io/'
 locale = 'en-US'
-title = 'My Blog'
+title = 'Charif's Research'
 theme = 'rusty-typewriter'
 enableRobotsTXT = true
 

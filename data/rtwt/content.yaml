@@ -1,6 +1,6 @@
 # Homepage intro and side pane blocks
 home:
-  image: 'images/profile.jpg'   # put your photo in static/images/
+  image: 'images/profile.jpg' 
   greetings: 'Hi, welcome.'
   text: 'A short line about what you write here.'
 side:
